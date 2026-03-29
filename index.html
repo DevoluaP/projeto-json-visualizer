@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Visualizer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="tb">
+      <div class="tb-logo">JSON VISUALIZER</div>
+      <div class="tb-sep"></div>
+      <button class="tb-btn" onclick="format()">Format</button>
+      <button class="tb-btn" onclick="minify()">Minify</button>
+      <button class="tb-btn" onclick="expandAll()">Expand All</button>
+      <button class="tb-btn" onclick="collapseAll()">Collapse All</button>
+      <button class="tb-btn" onclick="copyFormatted()">Copy</button>
+      <div class="json-stats" id="jsonStats"></div>
+    </div>
+    <div class="layout">
+      <div class="editor-panel">
+        <div class="panel-header">
+          JSON Input
+          <span
+            id="validBadge"
+            style="
+              font-size: 10px;
+              font-weight: 700;
+              padding: 2px 8px;
+              border-radius: 100px;
+              background: rgba(63, 185, 80, 0.12);
+              color: #3fb950;
+            "
+          >
+            Valid
+          </span>
+        </div>
+        <textarea
+          class="json-textarea"
+          id="jsonInput"
+          spellcheck="false"
+          oninput="parse()"
+        ></textarea>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+      <div class="tree-panel">
+        <div class="panel-header">Tree View</div>
+        <div class="tree-scroll" id="treeView"></div>
+        <div class="path-bar" id="pathBar">Click a node to see its path</div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
